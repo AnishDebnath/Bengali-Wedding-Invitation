@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_BG_IMAGE_PATH, WEDDING_COPY } from '../data/weddingData';
 import { GoldenBrushFlourish } from './CardOrnaments';
@@ -14,8 +15,22 @@ const SLIDE_IMAGES = [
   coupleMalaBodol,
 ];
 
+const revealUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
+
+const swipeVariants = {
+  enter: (dir: number) => ({ x: dir * 60, opacity: 0, scale: 0.95 }),
+  center: { x: 0, opacity: 1, scale: 1 },
+  exit: (dir: number) => ({ x: dir * -60, opacity: 0, scale: 0.95 }),
+};
+
 export const GallerySection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [bgError, setBgError] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const copy = WEDDING_COPY.gallery;
@@ -25,8 +40,14 @@ export const GallerySection: React.FC = () => {
   const prevIndex = (activeIndex - 1 + total) % total;
   const nextIndex = (activeIndex + 1) % total;
 
-  const handlePrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
-  const handleNext = () => setActiveIndex((prev) => (prev + 1) % total);
+  const handlePrev = () => {
+    setDirection(-1);
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
+  const handleNext = () => {
+    setDirection(1);
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -97,9 +118,9 @@ export const GallerySection: React.FC = () => {
 
       {/* Safe inner 9:16 content area centered cleanly between top hanging polaroids & bottom polaroid stacks/heart drape */}
       <div className="relative z-10 h-full w-full [container-type:size]">
-        <div className="h-full w-full flex flex-col items-center justify-between px-[8.5cqw] pt-[17.5cqh] pb-[15.5cqh]">
+        <div className="h-full w-full flex flex-col items-center justify-center gap-[clamp(10px,2.2cqh,18px)] px-[8.5cqw] pt-[14.5cqh] pb-[18cqh]">
           {/* Heading */}
-          <div className="text-center flex flex-col items-center max-w-[68cqw]">
+          <motion.div {...revealUp(0.1)} className="text-center flex flex-col items-center max-w-[68cqw]">
             <p className="text-[clamp(9px,2.45cqw,11px)] font-semibold tracking-wider text-[#8B1313] leading-tight">
               {copy.kicker}
             </p>
@@ -110,39 +131,54 @@ export const GallerySection: React.FC = () => {
             <p className="mt-[0.65cqh] text-[clamp(9.5px,2.7cqw,12px)] text-[#5C291E] leading-[1.38]">
               {copy.lead}
             </p>
-          </div>
+          </motion.div>
 
           {/* Inset 3-Card Peeking Carousel (side cards stay cleanly inside horizontal margins) */}
-          <div
+          <motion.div
+            {...revealUp(0.25)}
             className="relative h-[37.5cqh] w-full flex items-center justify-center"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            {/* Left Peeking Card — strictly inset, never touches screen edge */}
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous moment"
-              className="absolute left-[1cqw] w-[38%] h-[26.5cqh] opacity-90 hover:opacity-100 transition-all duration-300 cursor-pointer z-10 shadow-[0_6px_16px_rgba(74,10,10,0.16)] rounded-xl"
-            >
-              {renderPhotoCard(prevIndex, false)}
-            </button>
+            {/* 3-Card Peeking Carousel — each slide animates smoothly between left, center, and right */}
+            {slides.map((slide, idx) => {
+              let offset = idx - activeIndex;
+              if (offset > total / 2) offset -= total;
+              if (offset < -total / 2) offset += total;
 
-            {/* Center Active Card */}
-            <div className="relative z-20 w-[61%] h-[36.5cqh] transition-all duration-300 shadow-[0_16px_34px_rgba(74,10,10,0.26)] rounded-2xl">
-              {renderPhotoCard(activeIndex, true)}
-            </div>
+              const isCenter = offset === 0;
+              const isLeft = offset === -1;
+              const isRight = offset === 1;
+              const isVisible = isCenter || isLeft || isRight;
 
-            {/* Right Peeking Card — strictly inset, never touches screen edge */}
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next moment"
-              className="absolute right-[1cqw] w-[38%] h-[26.5cqh] opacity-90 hover:opacity-100 transition-all duration-300 cursor-pointer z-10 shadow-[0_6px_16px_rgba(74,10,10,0.16)] rounded-xl"
-            >
-              {renderPhotoCard(nextIndex, false)}
-            </button>
-          </div>
+              return (
+                <motion.div
+                  key={slide.id}
+                  initial={false}
+                  animate={{
+                    x: isCenter ? '0%' : isLeft ? '-48%' : isRight ? '48%' : offset < 0 ? '-85%' : '85%',
+                    scale: isCenter ? 1 : 0.7,
+                    opacity: isCenter ? 1 : isVisible ? 0.9 : 0,
+                    zIndex: isCenter ? 20 : isVisible ? 10 : 0,
+                  }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => {
+                    if (isLeft) handlePrev();
+                    else if (isRight) handleNext();
+                  }}
+                  className={`absolute w-[61%] h-[36.5cqh] rounded-2xl overflow-hidden ${
+                    isCenter
+                      ? ''
+                      : isVisible
+                        ? 'cursor-pointer'
+                        : 'pointer-events-none'
+                  }`}
+                >
+                  {renderPhotoCard(idx, isCenter)}
+                </motion.div>
+              );
+            })}
+          </motion.div>
 
           {/* Carousel Controls centered cleanly in the open valley between bottom polaroid stacks & above the heart ribbon */}
           <div className="flex items-center justify-center gap-[clamp(10px,3cqw,16px)]">
@@ -163,7 +199,10 @@ export const GallerySection: React.FC = () => {
                   role="tab"
                   aria-selected={idx === activeIndex}
                   aria-label={slide.title}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => {
+                    setDirection(idx > activeIndex ? 1 : -1);
+                    setActiveIndex(idx);
+                  }}
                   className={`h-[clamp(6px,1.6cqw,8px)] rounded-full transition-all cursor-pointer ${
                     idx === activeIndex
                       ? 'w-[clamp(18px,5.2cqw,24px)] bg-[#8B1313]'
