@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { FAMILY_MESSAGE_BG_IMAGE_PATH, WEDDING_COPY } from '../data/weddingData';
 import {
   CornerAlpona,
@@ -6,6 +7,13 @@ import {
   LeafFlourish,
   LotusDivider,
 } from './CardOrnaments';
+
+const revealUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
 
 export const FamilyMessageSection: React.FC = () => {
   const [bgError, setBgError] = useState(false);
@@ -37,7 +45,7 @@ export const FamilyMessageSection: React.FC = () => {
       <div className="relative z-10 h-full w-full [container-type:size]">
         <div className="h-full w-full flex flex-col items-center justify-evenly px-[9.5cqw] pt-[8.8cqh] pb-[19.5cqh]">
           {/* Part A: Heartfelt Family Invitation Heading */}
-          <div className="text-center flex flex-col items-center max-w-[64cqw]">
+          <motion.div {...revealUp(0.1)} className="text-center flex flex-col items-center max-w-[64cqw]">
             <p className="text-[clamp(9px,2.45cqw,11px)] font-semibold tracking-wider text-[#8B1313] leading-tight">
               {copy.kicker}
             </p>
@@ -48,10 +56,10 @@ export const FamilyMessageSection: React.FC = () => {
             <p className="mt-[0.65cqh] text-[clamp(9.5px,2.7cqw,12.5px)] text-[#5C291E] leading-[1.42]">
               {copy.lead}
             </p>
-          </div>
+          </motion.div>
 
           {/* Ornate Ceremonial Dotted-Frame Quote Card */}
-          <div className="relative w-full bg-[#FBF1DC]/84 backdrop-blur-[1px] ceremonial-dotted-frame rounded-xl px-[5.2cqw] py-[2.5cqh] text-center shadow-[0_8px_22px_rgba(74,10,10,0.08)]">
+          <motion.div {...revealUp(0.25)} className="relative w-full bg-[#FBF1DC]/84 backdrop-blur-[1px] ceremonial-dotted-frame rounded-xl px-[5.2cqw] py-[2.5cqh] text-center shadow-[0_8px_22px_rgba(74,10,10,0.08)]">
             <CornerAlpona position="tl" className="absolute top-1 left-1 w-[5cqw] h-[5cqw] opacity-70" />
             <CornerAlpona position="tr" className="absolute top-1 right-1 w-[5cqw] h-[5cqw] opacity-70" />
             <CornerAlpona position="bl" className="absolute bottom-1 left-1 w-[5cqw] h-[5cqw] opacity-70" />
@@ -80,10 +88,10 @@ export const FamilyMessageSection: React.FC = () => {
                 {copy.signature}
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Part B: Dress Code Block centered cleanly above the bottom traditional attire illustration */}
-          <div className="w-full text-center flex flex-col items-center max-w-[68cqw]">
+          <motion.div {...revealUp(0.4)} className="w-full text-center flex flex-col items-center max-w-[68cqw]">
             <LotusDivider className="mb-[1.2cqh] w-full max-w-[60cqw]" />
 
             <p className="text-[clamp(9px,2.45cqw,11px)] font-bold tracking-[0.14em] text-[#8B1313] leading-tight">
@@ -96,7 +104,7 @@ export const FamilyMessageSection: React.FC = () => {
             <p className="mt-[0.65cqh] text-[clamp(9.5px,2.7cqw,12.5px)] text-[#5C291E] leading-[1.42]">
               {copy.dressCodeLead}
             </p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Calendar, Heart, MapPin } from 'lucide-react';
 import {
   downloadWeddingIcs,
@@ -13,6 +14,13 @@ import {
   LeafFlourish,
   ScallopedActionButton,
 } from './CardOrnaments';
+
+const revealUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
 
 export const EventsSection: React.FC = () => {
   const [selectedDayId, setSelectedDayId] = useState<WeddingDayId>('day2');
@@ -45,9 +53,9 @@ export const EventsSection: React.FC = () => {
 
       {/* Safe inner 9:16 content area centered between top silk arch/garland/lanterns & bottom dhak/pradip drape */}
       <div className="relative z-10 h-full w-full [container-type:size]">
-        <div className="h-full w-full flex flex-col items-center justify-between px-[9cqw] pt-[8cqh] pb-[14cqh]">
+        <div className="h-full w-full flex flex-col items-center justify-start gap-[clamp(6px,1.2cqh,10px)] px-[9cqw] pt-[15cqh] pb-[14cqh]">
           {/* Section Header — centered neatly between top-left garland and top-right hanging lanterns */}
-          <div className="text-center flex flex-col items-center max-w-[58cqw]">
+          <motion.div {...revealUp(0.1)} className="text-center flex flex-col items-center max-w-[58cqw]">
             <p className="text-[clamp(8.5px,2.35cqw,10.5px)] font-semibold tracking-wider text-[#8B1313] leading-tight">
               {copy.events.kicker}
             </p>
@@ -58,10 +66,11 @@ export const EventsSection: React.FC = () => {
             <p className="mt-[0.45cqh] text-[clamp(9px,2.55cqw,11.5px)] text-[#5C291E] leading-[1.35]">
               {copy.events.lead}
             </p>
-          </div>
+          </motion.div>
 
           {/* Top 3-Day Selector Tabs */}
-          <div
+          <motion.div
+            {...revealUp(0.25)}
             role="tablist"
             aria-label={copy.events.heading}
             className="w-full grid grid-cols-3 gap-[1.8cqw]"
@@ -118,10 +127,11 @@ export const EventsSection: React.FC = () => {
                 </button>
               );
             })}
-          </div>
+          </motion.div>
 
           {/* Selected Day Schedule Card */}
-          <div
+          <motion.div
+            {...revealUp(0.35)}
             id={`panel-${activeDay.id}`}
             role="tabpanel"
             aria-labelledby={`tab-${activeDay.id}`}
@@ -191,10 +201,10 @@ export const EventsSection: React.FC = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Hero-Style Scalloped Add to Calendar Button — nestled above the open center valley of the bottom drape */}
-          <div className="flex justify-center">
+          {/* Hero-Style Scalloped Add to Calendar Button — fixed above the open center valley of the bottom drape */}
+          <div className="absolute bottom-[18cqh] left-1/2 -translate-x-1/2 z-20 flex justify-center">
             <ScallopedActionButton
               onClick={downloadWeddingIcs}
               label={copy.utility.saveDate}
