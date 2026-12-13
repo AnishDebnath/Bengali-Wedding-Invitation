@@ -12,8 +12,8 @@ const Reveal: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <motion.div
     initial={{ opacity: 0, y: 24 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.12 }}
-    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }}
   >
     {children}
   </motion.div>
@@ -42,22 +42,22 @@ export default function App() {
           {/* SLIDING OVERLAY SHEET: Scrolls up smoothly OVER the pinned full-screen hero section */}
           <div className="relative z-20 parchment-canvas rounded-t-2xl overflow-hidden border-t border-[#C48A26]/70 shadow-[0_-18px_42px_rgba(45,10,8,0.34)]">
             {/* PART 2: SAVE THE DATE — 9:16 ORNATE PARCHMENT CALENDAR & COUNTDOWN */}
-            <Reveal><SaveTheDateSection /></Reveal>
+            <SaveTheDateSection />
 
             {/* PART 3: GLIMPSES OF TOGETHERNESS — 3-CARD PEEKING CAROUSEL */}
-            <Reveal><GallerySection /></Reveal>
+            <GallerySection />
 
             {/* PART 4: FAMILY INVITATION MESSAGE & DRESS CODE */}
-            <Reveal><FamilyMessageSection /></Reveal>
+            <FamilyMessageSection />
 
             {/* PART 5: ORDER OF EVENTS — 3-DAY DAY-WISE CEREMONIAL SCHEDULE */}
-            <Reveal><EventsSection /></Reveal>
+            <EventsSection />
 
             {/* PART 6: THE VENUE, LOCATION CARD & FAMILY CONTACT NUMBERS */}
-            <Reveal><VenueSection /></Reveal>
+            <VenueSection />
 
             {/* PART 7: CLOSING ARTWORK, SIGNATURE & BACK TO TOP FOOTER */}
-            <Reveal><FooterSection /></Reveal>
+            <FooterSection />
           </div>
         </main>
       </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Heart } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import {
   downloadWeddingIcs,
   ORNATE_PARCHMENT_BG_PATH,
@@ -52,14 +52,14 @@ function computeCountdown(): CountdownTimerState {
 
 // February 2026 starts on Sunday (Feb 1 = Sun) and has 28 days (exact 4 x 7 grid)
 const FEB_2026_DAYS = Array.from({ length: 28 }, (_, i) => i + 1);
-const HIGHLIGHTED_DAYS = new Set([24, 25, 26]);
+const HIGHLIGHTED_DAYS = new Set([25, 26, 27]);
 const MAIN_WEDDING_DAY = 25;
 
 const revealUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 28 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 1.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
 });
 
 export const SaveTheDateSection: React.FC = () => {
@@ -148,7 +148,7 @@ export const SaveTheDateSection: React.FC = () => {
                   <span
                     key={day}
                     className={`text-[clamp(8px,2.3cqw,10px)] font-bold leading-none whitespace-nowrap ${
-                      idx >= 2 && idx <= 4 ? 'text-[#8B1313]' : 'text-[#5C291E]'
+                      idx >= 3 && idx <= 5 ? 'text-[#8B1313]' : 'text-[#5C291E]'
                     }`}
                   >
                     {day}
@@ -163,7 +163,6 @@ export const SaveTheDateSection: React.FC = () => {
                 className="mt-[0.9cqh] grid grid-cols-7 gap-x-0.5 gap-y-[0.55cqh] text-center"
               >
                 {FEB_2026_DAYS.map((day) => {
-                  const isMainDay = day === MAIN_WEDDING_DAY;
                   const isCelebrationDay = HIGHLIGHTED_DAYS.has(day);
 
                   return (
@@ -173,16 +172,8 @@ export const SaveTheDateSection: React.FC = () => {
                       aria-selected={isCelebrationDay}
                       className="h-[clamp(22px,3.8cqh,31px)] flex items-center justify-center"
                     >
-                      {isMainDay ? (
-                        <span className="relative inline-flex items-center justify-center w-[clamp(21px,6cqw,28px)] h-[clamp(21px,6cqw,28px)] rounded-full bg-[#8B1313] border-[1.5px] border-[#E0AE49] text-[#FFF9EF] text-[clamp(10px,2.85cqw,12.5px)] font-bold leading-none tabular-nums shadow-xs">
-                          {day}
-                          <Heart
-                            className="w-[clamp(7px,1.9cqw,8.5px)] h-[clamp(7px,1.9cqw,8.5px)] fill-[#E0AE49] text-[#E0AE49] absolute -top-0.5 -right-0.5"
-                            aria-hidden="true"
-                          />
-                        </span>
-                      ) : isCelebrationDay ? (
-                        <span className="inline-flex items-center justify-center w-[clamp(21px,6cqw,28px)] h-[clamp(21px,6cqw,28px)] rounded-full bg-[#E0AE49]/35 border-[1.5px] border-[#8B1313] text-[#8B1313] text-[clamp(10px,2.85cqw,12.5px)] font-bold leading-none tabular-nums">
+                      {isCelebrationDay ? (
+                        <span className="inline-flex items-center justify-center w-[clamp(21px,6cqw,28px)] h-[clamp(21px,6cqw,28px)] rounded-full bg-[#8B1313] border-[1.5px] border-[#E0AE49] text-[#FFF9EF] text-[clamp(10px,2.85cqw,12.5px)] font-bold leading-none tabular-nums shadow-xs">
                           {day}
                         </span>
                       ) : (

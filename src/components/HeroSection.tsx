@@ -16,9 +16,9 @@ import {
 const HEIGHT_BRIDGE_STRIPS = [0, 1, 2, 3, 4, 5, 6];
 
 const fadeInUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 14 },
+  initial: { opacity: 0, y: 26 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 1.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
 });
 
 export const HeroSection: React.FC = () => {
@@ -213,10 +213,10 @@ export const HeroSection: React.FC = () => {
 
           {/* Subtle Bottom Scroll Cue over the crimson cloth base */}
           <motion.a
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: [0, 5, 0] }}
             transition={{
-              opacity: { duration: 0.55, delay: 0.9, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 1.6, delay: 0.9, ease: [0.25, 0.1, 0.25, 1] },
               y: { duration: 1.8, delay: 0.9, repeat: Infinity, ease: 'easeInOut' },
             }}
             href="#save-the-date"

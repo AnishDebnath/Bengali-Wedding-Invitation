@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
-import { Camera, ChevronUp, Heart } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ChevronUp, Heart } from 'lucide-react';
 import { FOOTER_BG_IMAGE_PATH, WEDDING_COPY } from '../data/weddingData';
-import { GoldenBrushFlourish, LotusDivider, ToporCrest } from './CardOrnaments';
+import { GoldenBrushFlourish, LotusDivider, ScallopedActionButton, ToporCrest } from './CardOrnaments';
+import { Watermark } from './watermark';
+
+const revealUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 1.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+});
 
 export const FooterSection: React.FC = () => {
   const [bgError, setBgError] = useState(false);
@@ -37,38 +46,41 @@ export const FooterSection: React.FC = () => {
               className="w-[clamp(12px,3.2cqw,14px)] h-[clamp(12px,3.2cqw,14px)] fill-[#C48A26] text-[#C48A26]"
               aria-hidden="true"
             />
-            <ToporCrest className="w-[clamp(72px,21cqw,96px)] h-auto mt-[0.45cqh]" />
+            <motion.div {...revealUp(0.1)} className="flex flex-col items-center">
+              <ToporCrest className="w-[clamp(72px,21cqw,96px)] h-auto mt-[0.45cqh]" />
 
-            <p className="mt-[1.1cqh] font-serif text-[clamp(1.06rem,4.75cqw,1.36rem)] font-bold text-[#8B1313] leading-tight">
-              Kunal Ash &amp; Trishitha Chowdhury
-            </p>
-            <GoldenBrushFlourish className="w-[clamp(84px,26cqw,118px)] h-auto mt-[0.65cqh]" />
+              <div className="mt-[1.1cqh] flex flex-col items-center font-serif text-[clamp(1.06rem,4.75cqw,1.36rem)] font-bold text-[#8B1313] leading-tight">
+                <span>Kunal Ash</span>
+                <span className="text-[0.85em] text-[#C48A26] my-[0.2cqh]">&amp;</span>
+                <span>Trishitha Chowdhury</span>
+              </div>
+              <GoldenBrushFlourish className="w-[clamp(84px,26cqw,118px)] h-auto mt-[0.65cqh]" />
+            </motion.div>
 
-            <p className="mt-[1.6cqh] text-[clamp(11px,3.15cqw,14px)] font-semibold text-[#3A1711] leading-snug">
-              {copy.blessing}
-            </p>
-            <p className="mt-[0.65cqh] text-[clamp(9.5px,2.65cqw,12px)] font-medium text-[#6C3F32] leading-snug">
-              {copy.families}
-            </p>
+            <motion.div {...revealUp(0.25)} className="flex flex-col items-center">
+              <p className="mt-[1.6cqh] text-[clamp(11px,3.15cqw,14px)] font-semibold text-[#3A1711] leading-snug">
+                {copy.blessing}
+              </p>
+              <p className="mt-[0.65cqh] text-[clamp(9.5px,2.65cqw,12px)] font-medium text-[#6C3F32] leading-snug">
+                {copy.families}
+              </p>
+            </motion.div>
 
-            <LotusDivider className="mt-[2cqh] w-full max-w-[58cqw]" />
+            <motion.div {...revealUp(0.35)} className="w-full flex flex-col items-center">
+              <LotusDivider className="mt-[2cqh] w-full max-w-[58cqw]" />
 
-            <button
-              type="button"
-              onClick={handleBackToTop}
-              className="mt-[2.1cqh] min-h-[clamp(34px,5cqh,40px)] inline-flex items-center justify-center gap-1.5 px-[clamp(18px,5.5cqw,24px)] py-1.5 text-[clamp(9.5px,2.6cqw,11px)] font-bold tracking-[0.14em] uppercase text-[#8B1313] bg-[#FFFBF2]/95 border border-[#C48A26] hover:bg-[#8B1313] hover:text-[#FFF9EF] hover:border-[#8B1313] rounded-full transition-colors cursor-pointer shadow-xs"
-            >
-              <ChevronUp className="w-[clamp(12px,3.2cqw,14px)] h-[clamp(12px,3.2cqw,14px)]" />
-              <span>{copy.backToTop}</span>
-            </button>
+              <div className="mt-[2.1cqh]">
+                <ScallopedActionButton
+                  onClick={handleBackToTop}
+                  label={copy.backToTop}
+                  icon={<ChevronUp className="w-[clamp(12px,3.2cqw,14px)] h-[clamp(12px,3.2cqw,14px)]" aria-hidden="true" />}
+                />
+              </div>
+            </motion.div>
 
-            <div className="mt-[2.3cqh] pt-[1.3cqh] border-t border-[#8B1313]/18 w-full flex items-center justify-center gap-2 text-[clamp(8px,2.2cqw,10px)] font-semibold tracking-[0.18em] text-[#6C3F32]">
-              <Camera
-                className="w-[clamp(11px,3cqw,13.5px)] h-[clamp(11px,3cqw,13.5px)] text-[#8B1313] shrink-0"
-                aria-hidden="true"
-              />
-              <span>{copy.studioCredit}</span>
-            </div>
+            <motion.div {...revealUp(0.45)} className="w-full">
+              <Watermark />
+            </motion.div>
           </div>
         </div>
       </div>
