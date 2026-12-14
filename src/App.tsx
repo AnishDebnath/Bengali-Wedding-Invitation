@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { HeroSection } from './components/HeroSection';
 import { SaveTheDateSection } from './components/SaveTheDateSection';
@@ -20,6 +20,13 @@ const Reveal: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 export default function App() {
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     /* Full-viewport crimson Banarasi silk backdrop on tablet & desktop screens */
     <div className="min-h-[100dvh] w-full desktop-ceremonial-backdrop flex justify-center">

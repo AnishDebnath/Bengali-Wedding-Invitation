@@ -23,11 +23,11 @@ const revealUp = (delay = 0) => ({
 });
 
 export const EventsSection: React.FC = () => {
-  const [selectedDayId, setSelectedDayId] = useState<WeddingDayId>('day2');
+  const [selectedDayId, setSelectedDayId] = useState<WeddingDayId>('day1');
   const [bgError, setBgError] = useState(false);
   const copy = WEDDING_COPY;
 
-  const activeDay = WEDDING_DAYS.find((d) => d.id === selectedDayId) ?? WEDDING_DAYS[1];
+  const activeDay = WEDDING_DAYS.find((d) => d.id === selectedDayId) ?? WEDDING_DAYS[0];
 
   return (
     <section
