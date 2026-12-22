@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Calendar, Heart, MapPin } from 'lucide-react';
+import { Reveal } from './Reveal';
 import {
   downloadWeddingIcs,
   EVENTS_BG_IMAGE_PATH,
@@ -14,13 +14,6 @@ import {
   LeafFlourish,
   ScallopedActionButton,
 } from './CardOrnaments';
-
-const revealUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 1.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
-});
 
 export const EventsSection: React.FC = () => {
   const [selectedDayId, setSelectedDayId] = useState<WeddingDayId>('day1');
@@ -40,7 +33,7 @@ export const EventsSection: React.FC = () => {
           src={EVENTS_BG_IMAGE_PATH}
           alt=""
           aria-hidden="true"
-          referrerPolicy="no-referrer"
+          loading="lazy" decoding="async" referrerPolicy="no-referrer"
           onError={() => setBgError(true)}
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover z-0"
         />
@@ -55,7 +48,7 @@ export const EventsSection: React.FC = () => {
       <div className="relative z-10 h-full w-full [container-type:size]">
         <div className="h-full w-full flex flex-col items-center justify-start gap-[clamp(6px,1.2cqh,10px)] px-[9cqw] pt-[15cqh] pb-[14cqh]">
           {/* Section Header — centered neatly between top-left garland and top-right hanging lanterns */}
-          <motion.div {...revealUp(0.1)} className="text-center flex flex-col items-center max-w-[58cqw]">
+          <Reveal delay={0.05} className="text-center flex flex-col items-center max-w-[58cqw]">
             <p className="text-[clamp(8.5px,2.35cqw,10.5px)] font-semibold tracking-wider text-[#8B1313] leading-tight">
               {copy.events.kicker}
             </p>
@@ -66,11 +59,11 @@ export const EventsSection: React.FC = () => {
             <p className="mt-[0.45cqh] text-[clamp(9px,2.55cqw,11.5px)] text-[#5C291E] leading-[1.35]">
               {copy.events.lead}
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Top 3-Day Selector Tabs */}
-          <motion.div
-            {...revealUp(0.25)}
+          <Reveal delay={0.15} className="w-full">
+          <div
             role="tablist"
             aria-label={copy.events.heading}
             className="w-full grid grid-cols-3 gap-[1.8cqw]"
@@ -127,15 +120,16 @@ export const EventsSection: React.FC = () => {
                 </button>
               );
             })}
-          </motion.div>
+          </div>
+          </Reveal>
 
           {/* Selected Day Schedule Card */}
-          <motion.div
-            {...revealUp(0.35)}
+          <Reveal delay={0.25} className="w-full">
+          <div
             id={`panel-${activeDay.id}`}
             role="tabpanel"
             aria-labelledby={`tab-${activeDay.id}`}
-            className="relative w-full bg-[#FBF1DC]/84 backdrop-blur-[1px] ceremonial-dotted-frame rounded-xl px-[4cqw] py-[2cqh] shadow-[0_8px_22px_rgba(74,10,10,0.08)]"
+            className="relative w-full bg-[#FBF1DC]/92  ceremonial-dotted-frame rounded-xl px-[4cqw] py-[2cqh] shadow-[0_8px_22px_rgba(74,10,10,0.08)]"
           >
             <CornerAlpona position="tl" className="absolute top-1 left-1 w-[4.8cqw] h-[4.8cqw] opacity-65" />
             <CornerAlpona position="tr" className="absolute top-1 right-1 w-[4.8cqw] h-[4.8cqw] opacity-65" />
@@ -201,7 +195,8 @@ export const EventsSection: React.FC = () => {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
+          </Reveal>
 
           {/* Hero-Style Scalloped Add to Calendar Button — fixed above the open center valley of the bottom drape */}
           <div className="absolute bottom-[18cqh] left-1/2 -translate-x-1/2 z-20 flex justify-center">

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Calendar } from 'lucide-react';
+import { Reveal } from './Reveal';
 import {
   downloadWeddingIcs,
   ORNATE_PARCHMENT_BG_PATH,
@@ -55,13 +55,6 @@ const FEB_2026_DAYS = Array.from({ length: 28 }, (_, i) => i + 1);
 const HIGHLIGHTED_DAYS = new Set([25, 26, 27]);
 const MAIN_WEDDING_DAY = 25;
 
-const revealUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 1.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
-});
-
 export const SaveTheDateSection: React.FC = () => {
   const [countdown, setCountdown] = useState<CountdownTimerState>(() => computeCountdown());
   const [bgError, setBgError] = useState(false);
@@ -92,7 +85,7 @@ export const SaveTheDateSection: React.FC = () => {
           src={ORNATE_PARCHMENT_BG_PATH}
           alt=""
           aria-hidden="true"
-          referrerPolicy="no-referrer"
+          loading="lazy" decoding="async" referrerPolicy="no-referrer"
           onError={() => setBgError(true)}
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover z-0"
         />
@@ -107,7 +100,7 @@ export const SaveTheDateSection: React.FC = () => {
       <div className="relative z-10 h-full w-full [container-type:size]">
         <div className="h-full w-full flex flex-col items-center justify-center gap-[clamp(10px,2.2cqh,18px)] px-[9.5cqw] pt-[14.2cqh] pb-[6.8cqh]">
           {/* Section Heading — centered inside the golden arch */}
-          <motion.div {...revealUp(0.1)} className="text-center flex flex-col items-center max-w-[68cqw]">
+          <Reveal delay={0.05} className="text-center flex flex-col items-center max-w-[68cqw]">
             <p className="text-[clamp(9px,2.45cqw,11px)] font-semibold tracking-wider text-[#8B1313] leading-tight">
               {copy.kicker}
             </p>
@@ -118,10 +111,10 @@ export const SaveTheDateSection: React.FC = () => {
             <p className="mt-[0.6cqh] text-[clamp(9.5px,2.65cqw,12px)] text-[#5C291E] leading-[1.38]">
               {copy.lead}
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Ornate Calendar-Style Date Showcase Card */}
-          <motion.div {...revealUp(0.25)} className="relative w-full bg-[#FBF1DC]/84 backdrop-blur-[1px] ceremonial-dotted-frame rounded-xl px-[4cqw] py-[2cqh] shadow-[0_8px_22px_rgba(74,10,10,0.08)]">
+          <Reveal delay={0.15} className="relative w-full bg-[#FBF1DC]/92 ceremonial-dotted-frame rounded-xl px-[4cqw] py-[2cqh] shadow-[0_8px_22px_rgba(74,10,10,0.08)]">
             <CornerAlpona position="tl" className="absolute top-1 left-1 w-[5cqw] h-[5cqw] opacity-65" />
             <CornerAlpona position="tr" className="absolute top-1 right-1 w-[5cqw] h-[5cqw] opacity-65" />
             <CornerAlpona position="bl" className="absolute bottom-1 left-1 w-[5cqw] h-[5cqw] opacity-65" />
@@ -186,10 +179,10 @@ export const SaveTheDateSection: React.FC = () => {
                 })}
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Live Ceremonial Countdown */}
-          <motion.div {...revealUp(0.4)} className="w-full text-center flex flex-col items-center">
+          <Reveal delay={0.25} className="w-full text-center flex flex-col items-center">
             <LotusDivider className="mb-[1cqh] w-full max-w-[66cqw]" />
 
             <div className="inline-flex items-center justify-center gap-1.5">
@@ -229,16 +222,16 @@ export const SaveTheDateSection: React.FC = () => {
               aria-hidden="true"
               className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C48A26]/70 to-transparent"
             />
-          </motion.div>
+          </Reveal>
 
           {/* Hero-Style Scalloped Ceremonial Add to Calendar Button — nestled between bottom lotus corners */}
-          <div className="flex justify-center">
+          <Reveal delay={0.35} className="flex justify-center">
             <ScallopedActionButton
               onClick={downloadWeddingIcs}
               label={copy.addToCalendar}
               icon={<Calendar className="w-[clamp(12px,3.2cqw,14px)] h-[clamp(12px,3.2cqw,14px)]" aria-hidden="true" />}
             />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

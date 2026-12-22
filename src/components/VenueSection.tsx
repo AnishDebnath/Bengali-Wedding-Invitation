@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ExternalLink, MapPin, Phone } from 'lucide-react';
+import { Reveal } from './Reveal';
 import {
   GOOGLE_MAPS_URL,
   VENUE_BG_IMAGE_PATH,
@@ -15,13 +15,6 @@ import {
   VenueMapIllustration,
 } from './CardOrnaments';
 import bengaliVenueEntrance from '../assets/background-images/bengali_venue_entrance_1797084070388.jpg';
-
-const revealUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 1.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
-});
 
 export const VenueSection: React.FC = () => {
   const [imgError, setImgError] = useState(false);
@@ -40,7 +33,7 @@ export const VenueSection: React.FC = () => {
           src={VENUE_BG_IMAGE_PATH}
           alt=""
           aria-hidden="true"
-          referrerPolicy="no-referrer"
+          loading="lazy" decoding="async" referrerPolicy="no-referrer"
           onError={() => setBgError(true)}
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover z-0"
         />
@@ -55,7 +48,7 @@ export const VenueSection: React.FC = () => {
       <div className="relative z-10 h-full w-full [container-type:size]">
         <div className="h-full w-full flex flex-col items-center justify-center gap-[clamp(10px,2cqh,16px)] px-[8.5cqw] pt-[6.8cqh] pb-[20.5cqh]">
           {/* Section Heading — nestled cleanly between top symmetrical hibiscus clusters */}
-          <motion.div {...revealUp(0.1)} className="text-center flex flex-col items-center max-w-[58cqw]">
+          <Reveal delay={0.05} className="text-center flex flex-col items-center max-w-[58cqw]">
             <p className="text-[clamp(8.5px,2.35cqw,10.5px)] font-semibold tracking-wider text-[#8B1313] leading-tight">
               {copy.kicker}
             </p>
@@ -66,10 +59,10 @@ export const VenueSection: React.FC = () => {
             <p className="mt-[0.4cqh] text-[clamp(9px,2.55cqw,11.5px)] text-[#5C291E] leading-[1.32]">
               {copy.lead}
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Unified Ceremonial Parchment Venue Card */}
-          <div className="relative w-full bg-[#FBF1DC]/84 backdrop-blur-[1px] ceremonial-dotted-frame rounded-xl px-[4.4cqw] py-[2.2cqh] shadow-[0_10px_26px_rgba(74,10,10,0.1)]">
+          <div className="relative w-full bg-[#FBF1DC]/92  ceremonial-dotted-frame rounded-xl px-[4.4cqw] py-[2.2cqh] shadow-[0_10px_26px_rgba(74,10,10,0.1)]">
             <CornerAlpona position="tl" className="absolute top-1 left-1 w-[4.8cqw] h-[4.8cqw] opacity-70" />
             <CornerAlpona position="tr" className="absolute top-1 right-1 w-[4.8cqw] h-[4.8cqw] opacity-70" />
             <CornerAlpona position="bl" className="absolute bottom-1 left-1 w-[4.8cqw] h-[4.8cqw] opacity-70" />
@@ -77,14 +70,14 @@ export const VenueSection: React.FC = () => {
 
             <div className="relative z-10 flex flex-col items-center">
               {/* Double-Matted Gold-Framed Venue Photo inset clear of Corner Alponas */}
-              <motion.figure {...revealUp(0.25)} className="w-full rounded-xl border-2 border-[#C48A26] bg-[#FFF9EC] p-[0.8cqw] shadow-[0_6px_18px_rgba(74,10,10,0.14)]">
+              <Reveal delay={0.15} className="w-full">
+              <figure className="w-full rounded-xl border-2 border-[#C48A26] bg-[#FFF9EC] p-[0.8cqw] shadow-[0_6px_18px_rgba(74,10,10,0.14)]">
                 <div className="rounded-lg overflow-hidden bg-[#F3DFBF]">
                   {!imgError ? (
                     <img
                       src={bengaliVenueEntrance}
                       alt="Radha-Krishna Bibaho Bhaban illuminated evening entrance decorated with marigold garlands, banana trees, and brass lamps"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
+                      loading="lazy" decoding="async" referrerPolicy="no-referrer"
                       onError={() => setImgError(true)}
                       className="w-full h-[18.2cqh] object-cover object-center"
                     />
@@ -92,10 +85,11 @@ export const VenueSection: React.FC = () => {
                     <VenueMapIllustration />
                   )}
                 </div>
-              </motion.figure>
+              </figure>
+              </Reveal>
 
               {/* Centered Ceremonial Venue Name & Address Only */}
-              <motion.div {...revealUp(0.3)} className="mt-[0.6cqh] w-full text-center flex flex-col items-center">
+              <Reveal delay={0.25} className="mt-[0.6cqh] w-full text-center flex flex-col items-center">
                 <div className="inline-flex items-center justify-center gap-1.5">
                   <LeafFlourish className="w-[clamp(12px,3.3cqw,16px)] h-auto shrink-0" />
                   <p className="text-[clamp(8.5px,2.3cqw,10px)] font-bold tracking-[0.14em] text-[#9C5C14]">
@@ -117,7 +111,7 @@ export const VenueSection: React.FC = () => {
                   />
                   <span>{copy.addressFull}</span>
                 </p>
-              </motion.div>
+              </Reveal>
 
               {/* Tapered Gold Hairline Rule */}
               <div
@@ -126,18 +120,18 @@ export const VenueSection: React.FC = () => {
               />
 
               {/* Stacked Ceremonial Action Buttons Inside Card */}
-              <motion.div {...revealUp(0.35)} className="mt-[0.7cqh] w-full flex flex-col items-center gap-[0.95cqh]">
+              <Reveal delay={0.35} className="mt-[0.7cqh] w-full flex flex-col items-center gap-[0.95cqh]">
                 <ScallopedActionButton
                   href={GOOGLE_MAPS_URL}
                   label={copy.openMaps}
                   icon={<ExternalLink className="w-[clamp(11px,3cqw,13.5px)] h-[clamp(11px,3cqw,13.5px)]" aria-hidden="true" />}
                 />
-              </motion.div>
+              </Reveal>
             </div>
           </div>
 
           {/* Family Contact Numbers Directly Below Venue Card, Cleanly Above Hall & Map Artwork */}
-          <motion.div {...revealUp(0.45)} className="w-full text-center flex flex-col items-center px-1">
+          <div className="w-full text-center flex flex-col items-center px-1">
             <p className="text-[clamp(8.5px,2.35cqw,10.5px)] font-bold tracking-[0.1em] text-[#8B1313] leading-tight">
               {contact.contactKicker}
             </p>
@@ -160,7 +154,7 @@ export const VenueSection: React.FC = () => {
                 <span>{contact.contactTwoLabel}</span>
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

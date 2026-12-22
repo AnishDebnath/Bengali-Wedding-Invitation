@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_BG_IMAGE_PATH, WEDDING_COPY } from '../data/weddingData';
 import { GoldenBrushFlourish } from './CardOrnaments';
+import { Reveal } from './Reveal';
 import coupleWeddingPortrait from '../assets/couple-images/couple_wedding_portrait_1797027833187.jpg';
 import coupleGayeHolud from '../assets/couple-images/couple_gaye_holud_1797027832708.jpg';
 import coupleShubhoDrishti from '../assets/couple-images/couple_shubho_drishti_1797027838250.jpg';
@@ -14,13 +15,6 @@ const SLIDE_IMAGES = [
   coupleShubhoDrishti,
   coupleMalaBodol,
 ];
-
-const revealUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 1.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
-});
 
 const swipeVariants = {
   enter: (dir: number) => ({ x: dir * 60, opacity: 0, scale: 0.95 }),
@@ -70,19 +64,17 @@ export const GallerySection: React.FC = () => {
 
     return (
       <div
-        className={`relative w-full h-full overflow-hidden bg-[#F3DFBF] ${
-          isCenter
+        className={`relative w-full h-full overflow-hidden bg-[#F3DFBF] ${isCenter
             ? 'rounded-2xl border-2 border-[#C48A26] ring-1 ring-inset ring-[#FFF9EF]/40'
             : 'rounded-xl border border-[#C48A26]/75'
-        }`}
+          }`}
       >
         <img
           src={imageSrc}
           alt={`${slide.title} — ${slide.subtitle}`}
           loading="lazy"
-          className={`w-full h-full object-cover object-top transition-transform duration-500 ${
-            isCenter ? 'scale-[1.01]' : 'scale-100 brightness-[0.94]'
-          }`}
+          className={`w-full h-full object-cover object-top transition-transform duration-500 ${isCenter ? 'scale-[1.01]' : 'scale-100 brightness-[0.94]'
+            }`}
         />
         {!isCenter && (
           <div
@@ -105,7 +97,7 @@ export const GallerySection: React.FC = () => {
           src={GALLERY_BG_IMAGE_PATH}
           alt=""
           aria-hidden="true"
-          referrerPolicy="no-referrer"
+          loading="lazy" decoding="async" referrerPolicy="no-referrer"
           onError={() => setBgError(true)}
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover z-0"
         />
@@ -120,7 +112,7 @@ export const GallerySection: React.FC = () => {
       <div className="relative z-10 h-full w-full [container-type:size]">
         <div className="h-full w-full flex flex-col items-center justify-center gap-[clamp(10px,2.2cqh,18px)] px-[8.5cqw] pt-[14.5cqh] pb-[18cqh]">
           {/* Heading */}
-          <motion.div {...revealUp(0.1)} className="text-center flex flex-col items-center max-w-[68cqw]">
+          <Reveal delay={0.05} className="text-center flex flex-col items-center max-w-[68cqw]">
             <p className="text-[clamp(9px,2.45cqw,11px)] font-semibold tracking-wider text-[#8B1313] leading-tight">
               {copy.kicker}
             </p>
@@ -131,15 +123,15 @@ export const GallerySection: React.FC = () => {
             <p className="mt-[0.65cqh] text-[clamp(9.5px,2.7cqw,12px)] text-[#5C291E] leading-[1.38]">
               {copy.lead}
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Inset 3-Card Peeking Carousel (side cards stay cleanly inside horizontal margins) */}
-          <motion.div
-            {...revealUp(0.25)}
-            className="relative h-[37.5cqh] w-full flex items-center justify-center"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
+          <Reveal delay={0.15} className="w-full">
+            <div
+              className="relative h-[37.5cqh] w-full flex items-center justify-center touch-pan-y"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
             {/* 3-Card Peeking Carousel — each slide animates smoothly between left, center, and right */}
             {slides.map((slide, idx) => {
               let offset = idx - activeIndex;
@@ -166,19 +158,19 @@ export const GallerySection: React.FC = () => {
                     if (isLeft) handlePrev();
                     else if (isRight) handleNext();
                   }}
-                  className={`absolute w-[61%] h-[36.5cqh] rounded-2xl overflow-hidden ${
-                    isCenter
+                  className={`absolute w-[61%] h-[36.5cqh] rounded-2xl overflow-hidden ${isCenter
                       ? ''
                       : isVisible
                         ? 'cursor-pointer'
                         : 'pointer-events-none'
-                  }`}
+                    }`}
                 >
                   {renderPhotoCard(idx, isCenter)}
                 </motion.div>
               );
             })}
-          </motion.div>
+            </div>
+          </Reveal>
 
           {/* Carousel Controls centered cleanly in the open valley between bottom polaroid stacks & above the heart ribbon */}
           <div className="flex items-center justify-center gap-[clamp(10px,3cqw,16px)]">
@@ -203,11 +195,10 @@ export const GallerySection: React.FC = () => {
                     setDirection(idx > activeIndex ? 1 : -1);
                     setActiveIndex(idx);
                   }}
-                  className={`h-[clamp(6px,1.6cqw,8px)] rounded-full transition-all cursor-pointer ${
-                    idx === activeIndex
+                  className={`h-[clamp(6px,1.6cqw,8px)] rounded-full transition-all cursor-pointer ${idx === activeIndex
                       ? 'w-[clamp(18px,5.2cqw,24px)] bg-[#8B1313]'
                       : 'w-[clamp(6px,1.6cqw,8px)] bg-[#8B1313]/30 hover:bg-[#8B1313]/55'
-                  }`}
+                    }`}
                 />
               ))}
             </div>
