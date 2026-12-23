@@ -45,12 +45,16 @@ export const FooterSection: React.FC = () => {
               <img
                 src={crownImg}
                 alt="Topor Crown"
+                loading="lazy"
+                decoding="async"
                 className="h-[clamp(20px,4cqh,34px)] w-auto object-contain"
               />
 
               <img
                 src={nameImg}
                 alt="Kunal Ash & Trishitha Chowdhury"
+                loading="lazy"
+                decoding="async"
                 className="mt-[1.1cqh] w-[clamp(80px,28cqw,125px)] h-auto object-contain"
               />
               <GoldenBrushFlourish className="w-[clamp(84px,26cqw,118px)] h-auto mt-[0.65cqh]" />

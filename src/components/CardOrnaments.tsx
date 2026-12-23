@@ -100,6 +100,8 @@ export const LotusDivider: React.FC<{ className?: string }> = ({ className = '' 
       src={leavesImg}
       alt=""
       aria-hidden="true"
+      loading="lazy"
+      decoding="async"
       className="h-[clamp(18px,3.6cqh,30px)] w-auto object-contain shrink-0"
     />
     <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C48A26]/70 to-[#C48A26]" />

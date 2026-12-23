@@ -44,13 +44,13 @@ export interface RsvpRecord {
   submittedAt: string;
 }
 
-import heroBgImage from '../assets/background-images/hero.png';
-import ornateParchmentBg from '../assets/background-images/date.png';
-import galleryBgImage from '../assets/background-images/photos.png';
-import familyMessageBgImage from '../assets/background-images/invite.png';
-import eventsBgImage from '../assets/background-images/event.png';
-import venueBgImage from '../assets/background-images/location.png';
-import footerBgImage from '../assets/background-images/footer.png';
+import heroBgImage from '../assets/background-images/hero.webp';
+import ornateParchmentBg from '../assets/background-images/date.webp';
+import galleryBgImage from '../assets/background-images/photos.webp';
+import familyMessageBgImage from '../assets/background-images/invite.webp';
+import eventsBgImage from '../assets/background-images/event.webp';
+import venueBgImage from '../assets/background-images/location.webp';
+import footerBgImage from '../assets/background-images/footer.webp';
 
 export const HERO_BG_IMAGE_PATH = heroBgImage;
 
