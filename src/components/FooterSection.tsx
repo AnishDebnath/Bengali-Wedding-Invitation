@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { ChevronUp, Heart } from 'lucide-react';
 import { FOOTER_BG_IMAGE_PATH, WEDDING_COPY } from '../data/weddingData';
-import { GoldenBrushFlourish, LotusDivider, ScallopedActionButton, ToporCrest } from './CardOrnaments';
+import { GoldenBrushFlourish, LotusDivider, ScallopedActionButton } from './CardOrnaments';
+import crownImg from '../assets/elements/crown.png';
+import nameImg from '../assets/elements/name.png';
 import { Watermark } from './watermark';
 import { Reveal } from './Reveal';
 
@@ -40,13 +42,17 @@ export const FooterSection: React.FC = () => {
               aria-hidden="true"
             />
             <Reveal delay={0.05} className="flex flex-col items-center">
-              <ToporCrest className="w-[clamp(72px,21cqw,96px)] h-auto mt-[0.45cqh]" />
+              <img
+                src={crownImg}
+                alt="Topor Crown"
+                className="h-[clamp(20px,4cqh,34px)] w-auto object-contain"
+              />
 
-              <div className="mt-[1.1cqh] flex flex-col items-center font-serif text-[clamp(1.06rem,4.75cqw,1.36rem)] font-bold text-[#8B1313] leading-tight">
-                <span>Kunal Ash</span>
-                <span className="text-[0.85em] text-[#C48A26] my-[0.2cqh]">&amp;</span>
-                <span>Trishitha Chowdhury</span>
-              </div>
+              <img
+                src={nameImg}
+                alt="Kunal Ash & Trishitha Chowdhury"
+                className="mt-[1.1cqh] w-[clamp(80px,28cqw,125px)] h-auto object-contain"
+              />
               <GoldenBrushFlourish className="w-[clamp(84px,26cqw,118px)] h-auto mt-[0.65cqh]" />
             </Reveal>
 

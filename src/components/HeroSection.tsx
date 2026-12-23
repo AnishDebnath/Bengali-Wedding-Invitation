@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
             alt="Bengali wedding invitation background featuring banana leaves, jasmine garland, hibiscus, Banarasi drape, illustrated couple Kunal Ash and Trishitha Chowdhury, Topor, Mangal Ghat, brass Pradip, and Mishti"
             referrerPolicy="no-referrer"
             onError={() => setHeroImgError(true)}
-            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center z-0"
+            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-bottom z-0"
           />
         ) : (
           <div
@@ -218,6 +218,10 @@ export const HeroSection: React.FC = () => {
               y: { duration: 1.8, delay: 0.9, repeat: Infinity, ease: 'easeInOut' },
             }}
             href="#save-the-date"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('save-the-date')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
             aria-label="Scroll to calendar and countdown"
             className="absolute bottom-[clamp(10px,2cqh,18px)] left-1/2 -translate-x-1/2 z-20 inline-flex flex-row items-center gap-1.5 whitespace-nowrap px-4 py-1 rounded-full bg-[#FBF1DF]/65 backdrop-blur-sm border border-[#C48A26]/70 text-[clamp(9px,2.3cqw,11px)] font-bold tracking-[0.22em] text-[#8B1313] shadow-sm hover:bg-[#FBF1DF]/85 transition-colors"
           >

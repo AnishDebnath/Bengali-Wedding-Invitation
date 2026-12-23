@@ -1,4 +1,5 @@
 import React from 'react';
+import leavesImg from '../assets/elements/leaves.png';
 
 /**
  * Top ceremonial Bengali Topor crest flanked by tapering sindoor dots,
@@ -93,43 +94,15 @@ export const GoldenBrushFlourish: React.FC<{ className?: string }> = ({ classNam
  * Delicate hairline crimson rule interrupted by a hand-drawn lotus blossom.
  */
 export const LotusDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <div className={`flex items-center justify-center gap-3 w-full ${className}`} aria-hidden="true">
-    <span className="h-[1px] flex-1 max-w-[140px] bg-gradient-to-r from-transparent via-[#8B1313]/55 to-[#8B1313]/75" />
-    <svg viewBox="0 0 46 24" className="w-10 h-5 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* Center petal */}
-      <path
-        d="M23 3C25.8 7.5 26.8 12.8 23 18.5C19.2 12.8 20.2 7.5 23 3Z"
-        stroke="#8B1313"
-        strokeWidth="1.6"
-        fill="#FBF1DF"
-      />
-      {/* Mid petals */}
-      <path
-        d="M22.5 18.2C17.2 15.2 13.8 11 13.5 6.8C17.5 7.6 20.8 11.4 22.5 18.2Z"
-        stroke="#8B1313"
-        strokeWidth="1.5"
-        fill="#FBF1DF"
-      />
-      <path
-        d="M23.5 18.2C28.8 15.2 32.2 11 32.5 6.8C28.5 7.6 25.2 11.4 23.5 18.2Z"
-        stroke="#8B1313"
-        strokeWidth="1.5"
-        fill="#FBF1DF"
-      />
-      {/* Outer petals */}
-      <path
-        d="M21.8 19C14.8 18.5 9.2 15.8 6.8 12C11.8 11.5 16.8 13.6 21.8 19Z"
-        stroke="#8B1313"
-        strokeWidth="1.4"
-      />
-      <path
-        d="M24.2 19C31.2 18.5 36.8 15.8 39.2 12C34.2 11.5 29.2 13.6 24.2 19Z"
-        stroke="#8B1313"
-        strokeWidth="1.4"
-      />
-      <circle cx="23" cy="21" r="1.4" fill="#C48A26" />
-    </svg>
-    <span className="h-[1px] flex-1 max-w-[140px] bg-gradient-to-l from-transparent via-[#8B1313]/55 to-[#8B1313]/75" />
+  <div className={`flex items-center justify-center gap-2 w-full ${className}`} aria-hidden="true">
+    <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C48A26]/70 to-[#C48A26]" />
+    <img
+      src={leavesImg}
+      alt=""
+      aria-hidden="true"
+      className="h-[clamp(18px,3.6cqh,30px)] w-auto object-contain shrink-0"
+    />
+    <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C48A26]/70 to-[#C48A26]" />
   </div>
 );
 
