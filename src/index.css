@@ -2,7 +2,7 @@
 
 @theme {
   --font-display: "Noto Serif Bengali", "Cormorant Garamond", Georgia, serif;
-  --font-body: "Hind Siliguri", "Lora", Georgia, serif;
+  --font-body: "Noto Serif Bengali", "Hind Siliguri", "Lora", Georgia, serif;
   --color-parchment: #f8e9d2;
   --color-parchment-light: #fbf2e2;
   --color-parchment-deep: #eed9b7;
@@ -28,6 +28,7 @@
   h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+    line-height: 1.35;
   }
 }
 

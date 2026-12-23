@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, ChevronDown, Clock, MapPin } from 'lucide-react';
 import tphLogo from '../assets/tph-logo.png';
+import nameImg from '../assets/elements/name.png';
+import crownImg from '../assets/elements/crown.png';
+import leavesImg from '../assets/elements/leaves.png';
 import { HERO_BG_IMAGE_PATH, WEDDING_COPY } from '../data/weddingData';
 import { Reveal } from './Reveal';
 import {
@@ -26,47 +29,15 @@ export const HeroSection: React.FC = () => {
       className="sticky top-0 z-10 h-[100dvh] w-full overflow-hidden bg-[#F7E6CD]"
     >
       <div className="relative h-full w-full [container-type:size]">
-        {/* Full-bleed edge-to-edge height-adaptive Bengali wedding card background (0% clipping on any screen height) */}
+        {/* Full-bleed hero background image */}
         {!heroImgError ? (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden"
-          >
-            {/* Middle Seamless Parchment & Dotted-Border Bridge (fills extra height on tall devices beyond 9:16) */}
-            <div className="absolute inset-x-0 top-[90.5cqw] bottom-[86cqw] overflow-hidden flex flex-col">
-              {HEIGHT_BRIDGE_STRIPS.map((stripIdx) => (
-                <div key={stripIdx} className="relative w-full h-[9cqw] shrink-0 overflow-hidden">
-                  <img
-                    src={HERO_BG_IMAGE_PATH}
-                    alt=""
-                    referrerPolicy="no-referrer"
-                    className="absolute left-0 top-[-90.6cqw] w-full h-[177.6833cqw] max-w-none object-fill"
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* Top Artwork Slice: Crimson double border, corner alpona, banana leaves, jasmine garland & Banarasi drape */}
-            <div className="absolute top-0 inset-x-0 h-[91cqw] overflow-hidden">
-              <img
-                src={HERO_BG_IMAGE_PATH}
-                alt="Bengali wedding invitation background featuring banana leaves, jasmine garland, hibiscus, Banarasi drape, illustrated couple Kunal Ash and Trishitha Chowdhury, Topor, Mangal Ghat, brass Pradip, and Mishti"
-                referrerPolicy="no-referrer"
-                onError={() => setHeroImgError(true)}
-                className="absolute top-0 left-0 w-full h-[177.6833cqw] max-w-none object-fill"
-              />
-            </div>
-
-            {/* Bottom Artwork Slice: Illustrated couple, Topor, Mangal Ghat, brass Pradip, Mishti & crimson cloth base */}
-            <div className="absolute bottom-0 inset-x-0 h-[86.6833cqw] overflow-hidden">
-              <img
-                src={HERO_BG_IMAGE_PATH}
-                alt=""
-                referrerPolicy="no-referrer"
-                className="absolute bottom-0 left-0 w-full h-[177.6833cqw] max-w-none object-fill"
-              />
-            </div>
-          </div>
+          <img
+            src={HERO_BG_IMAGE_PATH}
+            alt="Bengali wedding invitation background featuring banana leaves, jasmine garland, hibiscus, Banarasi drape, illustrated couple Kunal Ash and Trishitha Chowdhury, Topor, Mangal Ghat, brass Pradip, and Mishti"
+            referrerPolicy="no-referrer"
+            onError={() => setHeroImgError(true)}
+            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center z-0"
+          />
         ) : (
           <div
             aria-hidden="true"
@@ -75,9 +46,9 @@ export const HeroSection: React.FC = () => {
         )}
 
         {/* Invitation Typography & Ornaments centered cleanly inside the open parchment above the illustrated couple */}
-        <div className="relative z-10 h-full w-full flex flex-col items-center justify-between text-center px-[9.5cqw] pt-[18cqw] pb-[clamp(6px,1.2cqh,12px)]">
+        <div className="relative z-10 h-full w-full flex flex-col items-center justify-between text-center px-[9.5cqw] pt-[5cqw] pb-[clamp(6px,1.2cqh,12px)]">
           {/* Open Parchment Card Area strictly above the illustrated couple */}
-          <div className="w-full flex-1 flex flex-col items-center justify-center gap-[clamp(6px,1.4cqh,12px)] pb-[59cqw]">
+          <div className="w-full flex-1 flex flex-col items-center justify-center gap-[clamp(4px,0.9cqh,8px)] pb-[59cqw]">
             {/* Top Company / Studio Branding Lockup */}
             <Reveal immediate delay={0.08}>
               <a
@@ -99,9 +70,13 @@ export const HeroSection: React.FC = () => {
             </Reveal>
 
             {/* Topor Crest, Main Bengali Invitation Title & Golden Brush */}
-            <Reveal immediate delay={0.18} className="flex flex-col items-center max-w-[68cqw]">
-              <ToporCrest className="w-[clamp(82px,min(26cqw,14.5cqh),124px)] h-auto" />
-              <h1 className="mt-0.5 leading-[1.08] font-bold text-[#8B1313] tracking-tight whitespace-nowrap text-[clamp(1.32rem,min(7.2cqw,3.85cqh),2rem)]">
+            <Reveal immediate delay={0.18} className="flex flex-col items-center max-w-[68cqw] -mt-[clamp(2px,0.6cqh,6px)]">
+              <img
+                src={crownImg}
+                alt="Topor Crown"
+                className="h-[clamp(20px,4cqh,34px)] w-auto object-contain"
+              />
+              <h1 className="mt-0.5 leading-[1.35] font-bold text-[#8B1313] tracking-tight whitespace-nowrap text-[clamp(1.32rem,min(7.2cqw,3.85cqh),2rem)]">
                 {copy.title}
               </h1>
               <GoldenBrushFlourish className="w-[clamp(88px,min(28cqw,15.5cqh),130px)] h-auto mt-0.5" />
@@ -114,10 +89,28 @@ export const HeroSection: React.FC = () => {
             </Reveal>
 
             <Reveal immediate delay={0.34} className="w-full flex justify-center">
-              <LotusDivider className="w-full max-w-[64cqw]" />
+              <div className="w-full max-w-[64cqw] flex items-center justify-center gap-2">
+                <span aria-hidden="true" className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C48A26]/70 to-[#C48A26]" />
+                <img
+                  src={leavesImg}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-[clamp(18px,3.6cqh,30px)] w-auto object-contain shrink-0"
+                />
+                <span aria-hidden="true" className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C48A26]/70 to-[#C48A26]" />
+              </div>
             </Reveal>
 
-            {/* Couple Names: Kunal Ash & Trishitha Chowdhury */}
+            {/* Couple Names Image (previous text names commented off) */}
+            <Reveal immediate delay={0.4} className="w-full flex flex-col items-center justify-center">
+              <img
+                src={nameImg}
+                alt="Kunal Ash & Trishitha Chowdhury"
+                className="w-[clamp(100px,36cqw,160px)] h-auto object-contain"
+              />
+            </Reveal>
+
+            {/* Previous Couple Names: Kunal Ash & Trishitha Chowdhury
             <Reveal immediate delay={0.4} className="w-full flex flex-col items-center justify-center gap-[clamp(2px,0.5cqh,4px)]">
               <div className="inline-flex items-center justify-center gap-[1.5cqw]">
                 <LeafFlourish className="w-[clamp(13px,4cqw,20px)] h-auto shrink-0" />
@@ -137,16 +130,16 @@ export const HeroSection: React.FC = () => {
                 <LeafFlourish flip className="w-[clamp(13px,4cqw,20px)] h-auto shrink-0" />
               </div>
             </Reveal>
+            */}
 
             {/* Shubho Bibaho Plaque Position with Golden Leaves */}
             <Reveal immediate delay={0.5}>
               <ScallopedPlaque label={copy.ceremonyBadge} />
             </Reveal>
 
-            {/* Signature Bengali Card Date | Time + Venue Block */}
+            {/* Signature Bengali Card Date | Time + Venue Block (commented off)
             <Reveal immediate delay={0.6} className="w-full flex flex-col items-center gap-[clamp(14px,2.4cqh,20px)] mt-[clamp(4px,0.8cqh,8px)]">
               <div className="inline-flex items-center justify-center gap-[clamp(16px,4.5cqw,26px)]">
-                {/* Date Column */}
                 <div className="inline-flex items-center gap-2 text-left">
                   <Calendar
                     className="w-[clamp(11px,3.1cqw,14px)] h-[clamp(11px,3.1cqw,14px)] text-[#8B1313] shrink-0"
@@ -156,19 +149,17 @@ export const HeroSection: React.FC = () => {
                     <p className="text-[clamp(11.5px,min(3.1cqw,1.65cqh),14px)] font-bold text-[#3A1711] tabular-nums whitespace-nowrap">
                       {copy.englishDate}
                     </p>
-                    <p className="text-[clamp(10px,min(2.7cqw,1.45cqh),12px)] font-medium text-[#5C291E] tabular-nums whitespace-nowrap">
+                    <p className="text-[clamp(10px,min(2.7cqw,1.45cqh),12px)] font-medium text-[#5C291E] whitespace-nowrap leading-[1.4]">
                       {copy.bengaliDate}
                     </p>
                   </div>
                 </div>
 
-                {/* Crisp Crimson Vertical Divider */}
                 <span
                   aria-hidden="true"
                   className="h-[clamp(20px,3.2cqh,28px)] w-[1px] bg-[#8B1313]/45 shrink-0"
                 />
 
-                {/* Time Column */}
                 <div className="inline-flex items-center gap-2 text-left">
                   <Clock
                     className="w-[clamp(11px,3.1cqw,14px)] h-[clamp(11px,3.1cqw,14px)] text-[#8B1313] shrink-0"
@@ -185,7 +176,6 @@ export const HeroSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Venue Line centered directly below Date | Time */}
               <div className="flex flex-col items-center text-center leading-tight">
                 <p className="inline-flex items-center justify-center gap-1.5 text-[clamp(11.5px,min(3.1cqw,1.65cqh),14px)] font-bold text-[#3A1711]">
                   <MapPin
@@ -199,10 +189,20 @@ export const HeroSection: React.FC = () => {
                 </p>
               </div>
             </Reveal>
+            */}
 
             {/* Lower Lotus Divider & Closing Card Blessing */}
             <Reveal immediate delay={0.7} className="w-full max-w-[68cqw] flex flex-col items-center gap-[clamp(6px,1.1cqh,10px)] mt-[clamp(4px,0.8cqh,8px)]">
-              <LotusDivider className="w-full max-w-[58cqw]" />
+              <div className="w-full max-w-[58cqw] flex items-center justify-center gap-2">
+                <span aria-hidden="true" className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C48A26]/70 to-[#C48A26]" />
+                <img
+                  src={leavesImg}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-[clamp(18px,3.6cqh,30px)] w-auto object-contain shrink-0"
+                />
+                <span aria-hidden="true" className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C48A26]/70 to-[#C48A26]" />
+              </div>
               <p className="text-[clamp(11px,min(2.9cqw,1.55cqh),13px)] font-medium text-[#3A1711] leading-relaxed">
                 {copy.closingBlessing}
               </p>

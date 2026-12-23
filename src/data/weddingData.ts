@@ -44,13 +44,13 @@ export interface RsvpRecord {
   submittedAt: string;
 }
 
-import heroBgImage from '../assets/background-images/Festive_Indian_Wedding_Blessings_aa65f51c.png';
-import ornateParchmentBg from '../assets/background-images/Ornate_Cream_Wedding_Invitation_Border_1e17dee4.png';
-import galleryBgImage from '../assets/background-images/Golden_Jasmine_Wedding_Memories_c1738544.png';
-import familyMessageBgImage from '../assets/background-images/Bengali_Wedding_Invitation_Border_19ba306b.png';
-import eventsBgImage from '../assets/background-images/Elegant_Red-Gold_Wedding_Frame_330a8dfa.png';
-import venueBgImage from '../assets/background-images/Bengali_Wedding_Venue_Invitation_Background_087bc139.png';
-import footerBgImage from '../assets/background-images/Bengali_Wedding_with_Red_Drapery_c7d3e4e0.png';
+import heroBgImage from '../assets/background-images/hero.png';
+import ornateParchmentBg from '../assets/background-images/date.png';
+import galleryBgImage from '../assets/background-images/photos.png';
+import familyMessageBgImage from '../assets/background-images/invite.png';
+import eventsBgImage from '../assets/background-images/event.png';
+import venueBgImage from '../assets/background-images/location.png';
+import footerBgImage from '../assets/background-images/footer.png';
 
 export const HERO_BG_IMAGE_PATH = heroBgImage;
 
@@ -329,7 +329,7 @@ export const WEDDING_COPY = {
       'ঐতিহ্যবাহী বাঙালি পোশাকে—বেনারসি, তসর, সিল্ক শাড়ি অথবা ধুতি-পাঞ্জাবিতে আমাদের শুভ অনুষ্ঠানে যোগ দেওয়ার সাদর আমন্ত্রণ।',
   },
   events: {
-    kicker: 'তিন দিনের মাঙ্গলিক অনুষ্ঠানমালা · ১১ই – ১৩ই ফাল্গুন, ১৪৩২',
+    kicker: 'তিন দিনের মাঙ্গলিক অনুষ্ঠানমালা · ১২ই – ১৪ই ফাল্গুন, ১৪৩২',
     heading: 'শুভ অনুষ্ঠানসূচি',
     lead: 'আশীর্বাদ থেকে শুভ বিবাহ ও বৌভাত—প্রতিটি দিনের মাঙ্গলিক অনুষ্ঠানের সময়সূচি দেখে নিন।',
   },
