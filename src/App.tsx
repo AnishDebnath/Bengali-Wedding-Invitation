@@ -14,6 +14,9 @@ export default function App() {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
     window.scrollTo(0, 0);
 
     const lenis = new Lenis({
